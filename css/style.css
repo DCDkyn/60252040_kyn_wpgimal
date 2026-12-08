@@ -761,3 +761,11 @@ img { image-rendering: pixelated; }
 .hint-pop::before { display: none; }
 .hint-pop .g-title { justify-content: center; }
 .hint-pop p { text-align: center; }
+
+/* ---- 2026-12-09 01:45 좌우 여백 맞춤 (원본: poster-draft/before-0143-margin/) ----
+   냉장고 그림 안쪽 투명 여백 때문에 왼쪽만 118px, 오른쪽은 48px이던 것을
+   양쪽 모두 하단 띠 선과 같은 48px로 맞춤. 생긴 가운데 틈은 오른쪽 카드들을 35px 넓혀서 메움 */
+.fridge { left: -26px; }
+.memo { left: 565px; width: 827px; }
+.basket-area { left: 565px; }
+.promo-area { left: 955px; width: 437px; }
