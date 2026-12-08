@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Sugar Snow Class · 슈가 스노우 클래스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 포스터 한 화면 (1440 x 900 고정) -->
+  <main class="stage" id="stage">
+    <div class="kitchen-bg"></div>
+    <div class="snowfall" id="snowfall"></div>
+
+    <!-- ===== 왼쪽: 냉장고 ===== -->
+    <section class="fridge" id="fridge">
+      <!-- 위: 미니냉장고(냉장 재료) / 아래: 나무 협탁(실온 재료). 도트로 직접 찍은 그림 -->
+      <img class="fridge-img" src="img/furniture.png" alt="">
+      <div class="fridge-glow"></div>
+      <!-- 처음엔 닫혀 있는 냉장고 문: 누르면 열리며 사라짐 -->
+      <img class="fridge-door" id="fridgeDoor" src="img/door.png" alt="">
+      <button type="button" class="door-btn" id="doorBtn" aria-label="냉장고 문 열기"></button>
+      <p class="fridge-hint" id="fridgeHint">냉장고 문을 눌러 열어 보세요</p>
+    </section>
+
+    <!-- ===== 오른쪽 위: 레시피 카드 ===== -->
+    <section class="memo recipe-top" id="recipeCard">
+      <div class="tape"></div>
+      <div class="card-empty" id="cardEmpty">
+        <p class="card-kicker">RECIPE CARD</p>
+        <p class="empty-text">재료를 담아 보세요.</p>
+      </div>
+      <div class="card-result" id="cardResult">
+        <p class="card-kicker" id="resKicker"></p>
+        <h2 class="res-name" id="resName"></h2>
+        <p class="res-en" id="resEn"></p>
+        <ol class="res-steps" id="resSteps"></ol>
+        <!-- 만드는 과정 그림 3단계 -->
+        <div class="res-pics" id="resPics"></div>
+      </div>
+      <div class="card-tabs" id="cardTabs"></div>
+    </section>
+
+    <!-- ===== 오른쪽 아래 왼쪽: 바구니 ===== -->
+    <section class="basket-area" id="basketArea">
+      <!-- 레이어: 바구니 뒷면 → 담긴 재료(완성되면 디저트) → 바구니 앞면 -->
+      <div class="basket basket-back"><img src="img/basket-back.png" alt=""></div>
+      <div class="basket-items" id="basketItems"></div>
+      <img class="b-dessert" id="bDessert" src="" alt="">
+      <div class="basket basket-front"><img src="img/basket-front.png" alt=""></div>
+      <div class="hint-pop" id="cardGuide"></div>
+      <div class="basket-btns">
+        <button type="button" class="hint-btn px-btn" id="hintBtn"><img src="img/icon-snow.png" alt="">이 재료로 만들 수 있는 수업</button>
+        <button type="button" class="reset-btn px-btn" id="resetBtn"><img src="img/icon-reset.png" alt="">다시 고르기</button>
+      </div>
+    </section>
+
+    <!-- ===== 오른쪽 아래 오른쪽: 홍보 → (완성하면) 일정·장소·접수 ===== -->
+    <section class="promo-area" id="promoArea">
+      <div class="promo" id="promo">
+        <h1 class="logo"><img src="img/logo.png" alt="Sugar Snow Class 슈가 스노우 클래스"></h1>
+        <p class="project-name">2027 겨울 원데이 디저트 클래스 Vol.1</p>
+      </div>
+      <div class="sched" id="sched">
+        <table class="schedule" id="schedule">
+          <caption>SCHEDULE · 매주 토요일 14:00–16:30</caption>
+          <tbody><!-- script.js에서 채움 --></tbody>
+        </table>
+      </div>
+      <dl class="info" id="info">
+        <div><dt>Date</dt><dd>2027.01.09 – 02.06 매주 토요일 14:00–16:30 (5회)</dd></div>
+        <div><dt>Place</dt><dd>베이킹 스튜디오 오븐룸 2층 · 서울 마포구</dd></div>
+        <div><dt>Seats</dt><dd>회차당 8명 · 1회 35,000원 · KRW 35,000</dd></div>
+        <div><dt>Apply</dt><dd>2026.12.14 – 2027.01.05 이메일 접수 (이름 / 희망 회차)</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== 하단 띠 ===== -->
+    <footer class="footer">
+      <span><b>주최</b> 베이킹 스튜디오 오븐룸</span>
+      <span><b>주관</b> 슈가 스노우 클래스 운영팀</span>
+      <span><b>후원</b> 한국 홈베이킹 연구회</span>
+      <span><b>문의</b> class@ovenroom-studio.kr · @fridge.dessert.class</span>
+    </footer>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
