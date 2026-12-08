@@ -105,11 +105,12 @@ $(function () {
 
   /* ---------- 3) 냉장고와 일정표 채우기 ---------- */
   // 가구 그림(도트 261×378칸, 화면에서 2배) 위에서 재료가 서 있을 자리: [가운데 x, 바닥 y, 칸]
-  var SLOT = {
-    milk: [94, 105, 'cold'], cream: [130, 105, 'cold'], butter: [166, 105, 'cold'],   // 냉장고 위 칸(유리 선반)
-    egg: [110, 171, 'cold'], strawberry: [150, 171, 'cold'],                         // 냉장고 아래 칸
-    sugar: [88, 285, 'room'], cocoa: [130, 285, 'room'], vanilla: [172, 285, 'room'], // 협탁 위 칸
-    chocolate: [108, 349, 'room'], almond: [152, 349, 'room']                        // 협탁 아래 칸
+  // 2026-12-09 03:00: 예전 직접 찍은 가구(연핑크·칸 높이 맞춤)를 바구니와 같은 1칸=3px로 (furn5/). 좌표는 예전 2px 칸 기준 그대로
+  var SLOT = {   // 03:05 가로로 48px 넓힌 그림 기준 (2px 칸 좌표), 재료 간격 46칸 / 03:10 선반 아래로·바닥 깊게 → y 112·276·348
+    milk: [96, 112, 'cold'], cream: [142, 112, 'cold'], butter: [188, 112, 'cold'],   // 냉장고 위 칸(유리 선반)
+    egg: [118, 171, 'cold'], strawberry: [166, 171, 'cold'],                         // 냉장고 아래 칸
+    sugar: [96, 276, 'room'], cocoa: [142, 276, 'room'], vanilla: [188, 276, 'room'], // 협탁 위 칸
+    chocolate: [118, 348, 'room'], almond: [166, 348, 'room']                        // 협탁 아래 칸
   };
   var FX = 2, FY = 2;
   $.each(INGREDIENTS, function (id, it) {
@@ -311,29 +312,28 @@ $(function () {
     }
   }
 
-  // 힌트 메모: 버튼을 누르면 펼쳐짐
+  // 힌트: 레시피 카드 안에 늘 보임 (재료가 다 모이면 레시피로 바뀜)
   function buildGuide(candidates) {
     var html = '';
     if (!basket.length) {
-      html = '<p class="g-title">재료를 하나 담아 보세요</p><p>담은 재료로 들을 수 있는 수업을 여기서 알려 드려요.</p>';
+      html = '<p class="g-big">재료를 담아 보세요</p>';
     } else if (candidates.length) {
-      html = '<p class="g-title">이 재료로 들을 수 있는 수업</p>';
+      html = '<p class="g-title">이 재료로 만들 수 있는 디저트</p>';
       $.each(candidates, function (k, i) {
         var d = DESSERTS[i];
         var left = $.grep(d.ings, function (x) { return !contains(basket, x); });
         var names = $.map(left, function (x) { return INGREDIENTS[x].ko; }).join(', ');
-        html += '<p class="g-row"><b>' + d.no + '</b> ' + d.name + (names ? ' — ' + names + '도 함께' : ' — 완성!') + '</p>';
+        html += '<p class="g-row"><b>' + d.no + '</b>' + d.name + (names ? '<span> — ' + names + '도 함께</span>' : '') + '</p>';
       });
     } else {
-      html = '<p class="g-title">재료마다 다른 수업에 나와요</p>';
+      html = '<p class="g-title">함께 쓰는 디저트가 없어요</p>';
       $.each(basket, function (k, x) {
         var nos = $.map(DESSERTS, function (d) { return contains(d.ings, x) ? d.no : null; }).join(' · ');
-        html += '<p class="g-row">' + INGREDIENTS[x].ko + ' → <b>' + nos + '</b>회차</p>';
+        html += '<p class="g-row">' + INGREDIENTS[x].ko + '<span> → ' + nos + '</span></p>';
       });
     }
     $('#cardGuide').html(html);
   }
-  $('#hintBtn').on('click', function () { $('#cardGuide').toggleClass('open'); $(this).toggleClass('on'); });
 
   // 디저트가 완성되는 순간 바구니에서 반짝이가 터짐
   var lastDone = '';

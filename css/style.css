@@ -766,6 +766,48 @@ img { image-rendering: pixelated; }
    냉장고 그림 안쪽 투명 여백 때문에 왼쪽만 118px, 오른쪽은 48px이던 것을
    양쪽 모두 하단 띠 선과 같은 48px로 맞춤. 생긴 가운데 틈은 오른쪽 카드들을 35px 넓혀서 메움 */
 .fridge { left: -26px; }
+/* 03:05 가로로만 48px 넓힘 (furn5/widen.py) */
+.fridge-img, .fridge-door { width: 570px; }
+.fridge-glow { width: 336px; }
+.door-btn { width: 360px; }
 .memo { left: 565px; width: 827px; }
 .basket-area { left: 565px; }
 .promo-area { left: 955px; width: 437px; }
+
+/* ---- 2026-12-09 02:10 수정 (원본: poster-draft/before-0203-fix/) ---- */
+/* 레시피 카드만 가운데 쪽으로 (폭은 원래 792px), 바구니·홍보 카드는 그대로 */
+.memo { left: 530px; width: 792px; }
+
+/* 카드·테이프: 모양·색·그림자는 그대로, 도트(1칸=2px) 그림으로 (img/card-*.png, tape.png) */
+.stage .memo, .stage .promo-area { background: none; border: 0; border-radius: 0; box-shadow: none; }
+.memo::before, .promo-area::before { content: ''; position: absolute; z-index: -1; pointer-events: none;
+  background: 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.memo::before { left: -48px; top: -48px; width: 888px; height: 510px; background-image: url(../img/card-memo.png); }
+.promo-area { left: 954px; width: 438px; height: 316px; }
+.promo-area::before { left: -48px; top: -48px; width: 534px; height: 412px; background-image: url(../img/card-promo.png); }
+.tape { background: url(../img/tape.png) 0 0 / 100% 100% no-repeat !important; border: 0; image-rendering: pixelated; }
+
+/* 힌트 버튼·팝업 삭제 → '다시 고르기'만 가운데. 힌트는 레시피 카드 안에 크게 (던파 비트비트체) */
+@font-face { font-family: 'DNFBitBit'; src: url(../fonts/DNFBitBitv2.ttf) format('truetype'); font-display: swap; }
+.recipe-top .card-empty { height: 100%; display: flex; flex-direction: column; }
+.card-hint { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font-family: 'DNFBitBit', 'Galmuri11', var(--sans); color: #5A3423; padding-bottom: 20px; }
+.card-hint .g-big { font-size: 40px; letter-spacing: .01em; }
+.card-hint .g-title { font-size: 32px; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+.card-hint .g-title::before, .card-hint .g-title::after { content: ''; width: 24px; height: 24px;
+  background: url(../img/icon-snow.png) center / contain no-repeat; image-rendering: pixelated; }
+.card-hint .g-row { font-size: 24px; line-height: 1.75; }
+.card-hint .g-row b { color: var(--accent); font-weight: 400; margin-right: 12px; }
+.card-hint .g-row span { color: #A07C6C; }
+/* 도트 카드는 그림 안에서 이미 기울였으므로, 배경만 카드 기울기를 되돌려 도트가 번지지 않게 */
+.memo::before { transform-origin: 444px 28px; transform: rotate(1.2deg); }
+.promo-area::before { transform-origin: 267px 206px; transform: rotate(-1deg); }
+.memo .tape { display: none; } /* 테이프는 card-memo.png 안에 같이 찍음 */
+
+/* 냉장고·협탁: 예전 직접 찍은 가구, 연핑크·위아래 칸 같은 높이, 1칸=3px(174×252, 바구니와 같음) — poster-draft/pixel/furn5/ */
+.fridge { left: -26px; }
+/* 오른쪽 아래 메모지: 위 레시피 카드와 너무 붙어 보여 조금 아래로 */
+.promo-area { top: 500px; }
+
+/* 03:50 안내 문구를 가구 그림(570px) 가운데에 맞춤 */
+.fridge-hint { left: 0; right: auto; width: 570px; }

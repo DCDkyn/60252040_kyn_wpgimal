@@ -30,7 +30,8 @@
       <div class="tape"></div>
       <div class="card-empty" id="cardEmpty">
         <p class="card-kicker">RECIPE CARD</p>
-        <p class="empty-text">재료를 담아 보세요.</p>
+        <!-- 힌트: 담은 재료로 만들 수 있는 디저트 (script.js buildGuide) -->
+        <div class="card-hint" id="cardGuide"></div>
       </div>
       <div class="card-result" id="cardResult">
         <p class="card-kicker" id="resKicker"></p>
@@ -50,9 +51,7 @@
       <div class="basket-items" id="basketItems"></div>
       <img class="b-dessert" id="bDessert" src="" alt="">
       <div class="basket basket-front"><img src="img/basket-front.png" alt=""></div>
-      <div class="hint-pop" id="cardGuide"></div>
       <div class="basket-btns">
-        <button type="button" class="hint-btn px-btn" id="hintBtn"><img src="img/icon-snow.png" alt="">이 재료로 만들 수 있는 수업</button>
         <button type="button" class="reset-btn px-btn" id="resetBtn"><img src="img/icon-reset.png" alt="">다시 고르기</button>
       </div>
     </section>
