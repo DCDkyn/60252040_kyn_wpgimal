@@ -811,3 +811,19 @@ img { image-rendering: pixelated; }
 
 /* 03:50 안내 문구를 가구 그림(570px) 가운데에 맞춤 */
 .fridge-hint { left: 0; right: auto; width: 570px; }
+
+/* 04:15 소리 켜기/끄기 버튼 (다시 고르기 옆, 같은 도트 버튼) */
+.basket-btns .sound-btn.px-btn { min-width: 112px; justify-content: center; }
+.basket-btns .sound-btn.px-btn[aria-pressed="false"] { color: #9A7F74; }
+
+/* 12-09 11:15 레시피 카드: 디저트 이름만 던파 비트비트체, 이름 위 'CLASS 01 · 날짜' 줄 숨김 (되돌리려면 이 블록 삭제, 백업 poster-draft/before-1112-bitbit/) */
+.recipe-top .res-name { font-family: 'DNFBitBit', var(--serif); font-weight: 400; }
+.recipe-top #resKicker { display: none; }
+/* 11:17 한글 이름 숨기고 영문 이름을 제목처럼, 단계 번호는 동그라미 대신 '1.' */
+.recipe-top .res-name { display: none; }
+.recipe-top .res-en { font-family: var(--en); font-style: normal; font-size: 46px; line-height: 1.1; color: var(--ink); margin-top: 0; }
+.recipe-top .res-steps li::before { content: counter(step) '.'; background: none; color: var(--ink); border-radius: 0;
+  width: auto; height: auto; display: block; font-family: var(--sans); font-size: inherit; line-height: inherit; top: 0; }
+.recipe-top .res-steps li { padding-left: 24px; }
+.recipe-top .res-steps { margin-top: 60px; }
+.recipe-top .res-en { margin-top: 14px; }
