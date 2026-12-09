@@ -9,28 +9,22 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- 포스터 한 화면 (1440 x 900 고정) -->
   <main class="stage" id="stage">
     <div class="kitchen-bg"></div>
     <div class="snowfall" id="snowfall"></div>
 
-    <!-- ===== 왼쪽: 냉장고 ===== -->
     <section class="fridge" id="fridge">
-      <!-- 위: 미니냉장고(냉장 재료) / 아래: 나무 협탁(실온 재료). 도트로 직접 찍은 그림 -->
       <img class="fridge-img" src="img/furniture.png" alt="">
       <div class="fridge-glow"></div>
-      <!-- 처음엔 닫혀 있는 냉장고 문: 누르면 열리며 사라짐 -->
       <img class="fridge-door" id="fridgeDoor" src="img/door.png" alt="">
       <button type="button" class="door-btn" id="doorBtn" aria-label="냉장고 문 열기"></button>
       <p class="fridge-hint" id="fridgeHint">냉장고 문을 눌러 열어 보세요</p>
     </section>
 
-    <!-- ===== 오른쪽 위: 레시피 카드 ===== -->
     <section class="memo recipe-top" id="recipeCard">
       <div class="tape"></div>
       <div class="card-empty" id="cardEmpty">
         <p class="card-kicker">RECIPE CARD</p>
-        <!-- 힌트: 담은 재료로 만들 수 있는 디저트 (script.js buildGuide) -->
         <div class="card-hint" id="cardGuide"></div>
       </div>
       <div class="card-result" id="cardResult">
@@ -38,15 +32,12 @@
         <h2 class="res-name" id="resName"></h2>
         <p class="res-en" id="resEn"></p>
         <ol class="res-steps" id="resSteps"></ol>
-        <!-- 만드는 과정 그림 3단계 -->
         <div class="res-pics" id="resPics"></div>
       </div>
       <div class="card-tabs" id="cardTabs"></div>
     </section>
 
-    <!-- ===== 오른쪽 아래 왼쪽: 바구니 ===== -->
     <section class="basket-area" id="basketArea">
-      <!-- 레이어: 바구니 뒷면 → 담긴 재료(완성되면 디저트) → 바구니 앞면 -->
       <div class="basket basket-back"><img src="img/basket-back.png" alt=""></div>
       <div class="basket-items" id="basketItems"></div>
       <img class="b-dessert" id="bDessert" src="" alt="">
@@ -56,7 +47,6 @@
       </div>
     </section>
 
-    <!-- ===== 오른쪽 아래 오른쪽: 홍보 → (완성하면) 일정·장소·접수 ===== -->
     <section class="promo-area" id="promoArea">
       <div class="promo" id="promo">
         <h1 class="logo"><img src="img/logo.png" alt="Sugar Snow Class 슈가 스노우 클래스"></h1>
@@ -65,7 +55,7 @@
       <div class="sched" id="sched">
         <table class="schedule" id="schedule">
           <caption>SCHEDULE · 매주 토요일 14:00–16:30</caption>
-          <tbody><!-- script.js에서 채움 --></tbody>
+          <tbody></tbody>
         </table>
       </div>
       <dl class="info" id="info">
@@ -76,7 +66,6 @@
       </dl>
     </section>
 
-    <!-- ===== 하단 띠 ===== -->
     <footer class="footer">
       <span><b>주최</b> 베이킹 스튜디오 오븐룸</span>
       <span><b>주관</b> 슈가 스노우 클래스 운영팀</span>
